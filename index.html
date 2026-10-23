@@ -108,13 +108,13 @@
             width: 100%;
         }
 
-        /* PC: 3 columnas x 3 filas */
+        /* PC: 3 columnas */
         #panel-pc .grid-container {
             grid-template-columns: repeat(3, minmax(0, 1fr));
             max-width: 1000px;
         }
 
-        /* Móvil: 2 columnas x 2 filas */
+        /* Móvil: 2 columnas */
         #panel-movil .grid-container {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             max-width: 720px;
@@ -199,6 +199,12 @@
         .card-upm .card-link { background-color: #f3e8ff; color: #7e22ce; }
         .card-upm .card-link:hover { background-color: #7e22ce; color: #ffffff; }
 
+        /* Nueva tarjeta: UPM + Sismos */
+        .card-upm-sismos { background-color: #f5f3ff; border-color: #ddd6fe; }
+        .card-upm-sismos h2 { color: #5b21b6; }
+        .card-upm-sismos .card-link { background-color: #ede9fe; color: #6d28d9; }
+        .card-upm-sismos .card-link:hover { background-color: #6d28d9; color: #ffffff; }
+
         .card-territorio { background-color: #fff1f2; border-color: #fecdd3; }
         .card-territorio h2 { color: #be123c; }
         .card-territorio .card-link { background-color: #ffe4e6; color: #e11d48; }
@@ -281,7 +287,7 @@
 
     <main>
 
-        <!-- ================= PANEL PC (3x3) ================= -->
+        <!-- ================= PANEL PC ================= -->
         <div class="panel active" id="panel-pc">
             <div class="grid-container">
 
@@ -307,6 +313,13 @@
                     <h2>Seguimiento a UPM-EML</h2>
                     <p>Control y seguimiento del proyecto UPM-EML 2026.</p>
                     <a href="https://viquezr-dev.github.io/UPM_2026/" class="card-link" target="_blank" rel="noopener">Ver Seguimiento</a>
+                </div>
+
+                <!-- NUEVA TARJETA: UPM + Sismos (al lado de la original) -->
+                <div class="card card-upm-sismos">
+                    <h2>Seguimiento a UPM-EML y Sismos</h2>
+                    <p>Control y seguimiento del proyecto UPM-EML 2026 con módulo de sismos.</p>
+                    <a href="https://viquezr-dev.github.io/UPM_2026/indexS.html" class="card-link" target="_blank" rel="noopener">Ver Seguimiento</a>
                 </div>
 
                 <div class="card card-territorio">
@@ -342,7 +355,7 @@
             </div>
         </div>
 
-        <!-- ================= PANEL MÓVIL (2x2) ================= -->
+        <!-- ================= PANEL MÓVIL ================= -->
         <div class="panel" id="panel-movil">
             <div class="grid-container">
 
@@ -358,6 +371,14 @@
                     <h2>Seguimiento a UPM-EML</h2>
                     <p>Control y seguimiento del proyecto UPM-EML 2026.</p>
                     <a href="https://viquezr-dev.github.io/UPM_2026/indexC.html" class="card-link" target="_blank" rel="noopener">Ver Seguimiento</a>
+                </div>
+
+                <!-- NUEVA TARJETA MÓVIL: UPM + Sismos -->
+                <div class="card card-upm-sismos">
+                    <span class="tag">Versión móvil</span>
+                    <h2>Seguimiento a UPM-EML y Sismos</h2>
+                    <p>Control y seguimiento del proyecto UPM-EML 2026 con módulo de sismos.</p>
+                    <a href="https://viquezr-dev.github.io/UPM_2026/indexS.html" class="card-link" target="_blank" rel="noopener">Ver Seguimiento</a>
                 </div>
 
                 <div class="card card-territorio">
@@ -387,7 +408,6 @@
     const tabs = document.querySelectorAll('.tab');
     const panels = document.querySelectorAll('.panel');
 
-    // Función para activar una pestaña específica
     function activateTab(targetId) {
         tabs.forEach(t => {
             const isActive = t.dataset.target === targetId;
@@ -399,44 +419,31 @@
         });
     }
 
-    // Listener de clic en pestañas
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             activateTab(tab.dataset.target);
         });
     });
 
-    // --- AUTO-DETECCIÓN DE DISPOSITIVO ---
     function isMobileDevice() {
-        // 1) Detección por User-Agent (móviles y tablets)
         const ua = navigator.userAgent || navigator.vendor || window.opera;
         const uaMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile|tablet/i.test(ua);
-
-        // 2) Detección por tamaño de pantalla
         const smallScreen = window.matchMedia('(max-width: 900px)').matches;
-
-        // 3) Detección por puntero táctil (evita falsos positivos en laptops táctiles modernas con pantalla grande)
         const touchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && smallScreen;
-
-        // Es móvil si el UA lo dice O si la pantalla es chica Y tiene táctil
         return uaMobile || touchDevice;
     }
 
-    // Activar la pestaña correspondiente al cargar
     if (isMobileDevice()) {
         activateTab('panel-movil');
     } else {
         activateTab('panel-pc');
     }
 
-    // --- RE-DETECCIÓN AL REDIMENSIONAR ---
-    // Si el usuario rota el celular o redimensiona la ventana, ajustamos automáticamente.
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
             const smallScreen = window.matchMedia('(max-width: 900px)').matches;
-            // Solo cambiamos si la pestaña activa no coincide con el tamaño
             const pcActive = document.getElementById('panel-pc').classList.contains('active');
             if (smallScreen && pcActive && isMobileDevice()) {
                 activateTab('panel-movil');

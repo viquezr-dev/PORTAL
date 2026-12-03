@@ -6,9 +6,7 @@
     <title>Portafolio de Proyectos | Raúl Víquez</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         html, body {
             height: 100vh;
@@ -26,7 +24,6 @@
             justify-content: space-between;
         }
 
-        /* Encabezado compacto */
         header {
             background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
             color: #1e293b;
@@ -35,19 +32,9 @@
             border-bottom: 1px solid #cbd5e1;
         }
 
-        header h1 {
-            margin: 0;
-            font-size: 1.35rem;
-            font-weight: 700;
-        }
+        header h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+        header p { margin: 0.15rem 0 0; font-size: 0.82rem; color: #64748b; }
 
-        header p {
-            margin: 0.15rem 0 0;
-            font-size: 0.82rem;
-            color: #64748b;
-        }
-
-        /* --- Pestañas PC / Móvil --- */
         .tabs {
             display: inline-flex;
             gap: 0.25rem;
@@ -78,7 +65,6 @@
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
         }
 
-        /* Contenedor Principal */
         main {
             flex: 1;
             display: flex;
@@ -88,18 +74,9 @@
             overflow: hidden;
         }
 
-        /* Paneles */
-        .panel {
-            display: none;
-            width: 100%;
-            justify-content: center;
-        }
+        .panel { display: none; width: 100%; justify-content: center; }
+        .panel.active { display: flex; }
 
-        .panel.active {
-            display: flex;
-        }
-
-        /* --- GRID CENTRADO --- */
         .grid-container {
             display: grid;
             gap: 1rem;
@@ -108,19 +85,16 @@
             width: 100%;
         }
 
-        /* PC: 3 columnas */
         #panel-pc .grid-container {
             grid-template-columns: repeat(3, minmax(0, 1fr));
             max-width: 1000px;
         }
 
-        /* Móvil: 2 columnas */
         #panel-movil .grid-container {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             max-width: 720px;
         }
 
-        /* Estilos base de las Tarjetas */
         .card {
             border-radius: 12px;
             padding: 1rem;
@@ -136,11 +110,7 @@
             box-shadow: 0 8px 12px -3px rgba(0, 0, 0, 0.08);
         }
 
-        .card h2 {
-            margin-top: 0;
-            font-size: 1rem;
-            margin-bottom: 0.4rem;
-        }
+        .card h2 { margin-top: 0; font-size: 1rem; margin-bottom: 0.4rem; }
 
         .card p {
             margin: 0 0 0.9rem 0;
@@ -150,7 +120,6 @@
             flex-grow: 1;
         }
 
-        /* Etiqueta versión móvil */
         .tag {
             display: inline-block;
             align-self: flex-start;
@@ -165,7 +134,6 @@
             color: #475569;
         }
 
-        /* Botones */
         .card-link {
             display: block;
             text-align: center;
@@ -178,7 +146,6 @@
         }
 
         /* --- COLORES PASTEL POR TEMÁTICA --- */
-
         .card-postal-gen { background-color: #f0f9ff; border-color: #bae6fd; }
         .card-postal-gen h2 { color: #0369a1; }
         .card-postal-gen .card-link { background-color: #e0f2fe; color: #0284c7; }
@@ -199,7 +166,6 @@
         .card-upm .card-link { background-color: #f3e8ff; color: #7e22ce; }
         .card-upm .card-link:hover { background-color: #7e22ce; color: #ffffff; }
 
-        /* Nueva tarjeta: UPM + Sismos */
         .card-upm-sismos { background-color: #f5f3ff; border-color: #ddd6fe; }
         .card-upm-sismos h2 { color: #5b21b6; }
         .card-upm-sismos .card-link { background-color: #ede9fe; color: #6d28d9; }
@@ -230,7 +196,12 @@
         .card-gastro .card-link { background-color: #ffedd5; color: #ea580c; }
         .card-gastro .card-link:hover { background-color: #ea580c; color: #ffffff; }
 
-        /* Pie de página */
+        /* NUEVA TARJETA: Cuencas PMA */
+        .card-cuencas { background-color: #ecfeff; border-color: #a5f3fc; }
+        .card-cuencas h2 { color: #0e7490; }
+        .card-cuencas .card-link { background-color: #cffafe; color: #0891b2; }
+        .card-cuencas .card-link:hover { background-color: #0891b2; color: #ffffff; }
+
         footer {
             background-color: #f1f5f9;
             color: #64748b;
@@ -240,10 +211,8 @@
         }
 
         footer p { margin: 0; font-size: 0.82rem; }
-
         .developer-name { font-weight: 600; color: #334155; }
 
-        /* Adaptación pantallas bajas */
         @media (max-height: 720px) {
             header { padding: 0.5rem 1rem; }
             header h1 { font-size: 1.15rem; }
@@ -257,7 +226,6 @@
             .grid-container { gap: 0.75rem; }
         }
 
-        /* Adaptación móvil / tablet */
         @media (max-width: 900px) {
             html, body { overflow: auto; height: auto; }
             main { overflow: visible; }
@@ -315,7 +283,6 @@
                     <a href="https://viquezr-dev.github.io/UPM_2026/" class="card-link" target="_blank" rel="noopener">Ver Seguimiento</a>
                 </div>
 
-                <!-- NUEVA TARJETA: UPM + Sismos (al lado de la original) -->
                 <div class="card card-upm-sismos">
                     <h2>Seguimiento a UPM-EML y Sismos</h2>
                     <p>Control y seguimiento del proyecto UPM-EML 2026 con módulo de sismos.</p>
@@ -352,6 +319,13 @@
                     <a href="https://viquezr-dev.github.io/restaurantes/" class="card-link" target="_blank" rel="noopener">Ver Potencial</a>
                 </div>
 
+                <!-- NUEVA TARJETA: Cuencas PMA -->
+                <div class="card card-cuencas">
+                    <h2>Cuencas Hidrográficas de Panamá</h2>
+                    <p>Análisis y visualización de las cuencas hidrográficas del país.</p>
+                    <a href="https://viquezr-dev.github.io/cuencas_pma/" class="card-link" target="_blank" rel="noopener">Ver Cuencas</a>
+                </div>
+
             </div>
         </div>
 
@@ -373,7 +347,6 @@
                     <a href="https://viquezr-dev.github.io/UPM_2026/indexC.html" class="card-link" target="_blank" rel="noopener">Ver Seguimiento</a>
                 </div>
 
-                <!-- NUEVA TARJETA MÓVIL: UPM + Sismos -->
                 <div class="card card-upm-sismos">
                     <span class="tag">Versión móvil</span>
                     <h2>Seguimiento a UPM-EML y Sismos</h2>
@@ -393,6 +366,14 @@
                     <h2>Explorador de Datos del Censo 2023</h2>
                     <p>Explora provincias, distritos, corregimientos, poblados y barrios de Panamá.</p>
                     <a href="https://viquezr-dev.github.io/DATOS_CENSO_2023/indexC.html" class="card-link" target="_blank" rel="noopener">Explorar Censo</a>
+                </div>
+
+                <!-- NUEVA TARJETA MÓVIL: Cuencas PMA -->
+                <div class="card card-cuencas">
+                    <span class="tag">Versión móvil</span>
+                    <h2>Cuencas Hidrográficas de Panamá</h2>
+                    <p>Análisis y visualización de las cuencas hidrográficas del país.</p>
+                    <a href="https://viquezr-dev.github.io/cuencas_pma/" class="card-link" target="_blank" rel="noopener">Ver Cuencas</a>
                 </div>
 
             </div>
@@ -450,7 +431,7 @@
             }
         }, 250);
     });
-</script>
+    </script>
 
 </body>
 </html>
